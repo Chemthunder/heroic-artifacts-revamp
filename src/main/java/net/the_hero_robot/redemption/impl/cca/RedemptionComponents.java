@@ -1,5 +1,6 @@
 package net.the_hero_robot.redemption.impl.cca;
 
+import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.EnshroudedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.FracturedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
@@ -22,5 +23,7 @@ public class RedemptionComponents implements EntityComponentInitializer {
         registry.registerForPlayers(JudgementComponent.KEY, JudgementComponent::new, RespawnCopyStrategy.NEVER_COPY);
 
         registry.registerForPlayers(FracturedComponent.KEY, FracturedComponent::new, RespawnCopyStrategy.NEVER_COPY);
+
+        registry.registerForPlayers(CorruptedComponent.KEY, CorruptedComponent::new, RespawnCopyStrategy.NEVER_COPY);
     }
 }

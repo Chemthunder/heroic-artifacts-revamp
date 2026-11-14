@@ -30,7 +30,7 @@ public class DragonSwordFireballEntity extends FireballEntity {
 
     public float getKnockbackAgainst(Entity entity) {
         if (entity == null || this.getOwner() == null) return 0.0F;
-        return this.isOwner(entity) ? 0.075F : 0.0F;
+        return this.isOwner(entity) ? 0.1F : 0.0F;
     }
 
     public static class SwordExplosionBehavior extends ExplosionBehavior {

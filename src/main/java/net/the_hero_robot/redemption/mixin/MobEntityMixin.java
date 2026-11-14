@@ -5,7 +5,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.world.World;
-import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
+import net.the_hero_robot.redemption.impl.util.RNUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -20,7 +20,7 @@ public abstract class MobEntityMixin extends LivingEntity {
 
     @ModifyReturnValue(method = "getTarget", at = @At("RETURN"))
     public LivingEntity redemption$getTarget(LivingEntity target) {
-        if (JudgementComponent.isJudgement(target) && this.getCommandTags().contains("courtling")) {
+        if (RNUtil.isGeneralJudge(target) && this.getCommandTags().contains("courtling")) {
             return null;
         }
 

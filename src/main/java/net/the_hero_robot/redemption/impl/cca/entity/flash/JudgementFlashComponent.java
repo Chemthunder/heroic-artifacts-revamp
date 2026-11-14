@@ -18,6 +18,7 @@ public class JudgementFlashComponent implements AutoSyncedComponent, CommonTicki
     private final PlayerEntity player;
 
     private int flashTicks = 0;
+    private static final String FLASH_TICKS_KEY = "FlashTicks";
 
     public JudgementFlashComponent(PlayerEntity player) {
         this.player = player;
@@ -28,11 +29,11 @@ public class JudgementFlashComponent implements AutoSyncedComponent, CommonTicki
     }
 
     public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        flashTicks = nbt.getInt("FlashTicks");
+        flashTicks = nbt.getInt(FLASH_TICKS_KEY);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        nbt.putInt("FlashTicks", flashTicks);
+        nbt.putInt(FLASH_TICKS_KEY, flashTicks);
     }
 
     public void tick() {

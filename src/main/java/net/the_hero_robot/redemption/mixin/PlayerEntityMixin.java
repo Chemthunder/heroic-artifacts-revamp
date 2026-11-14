@@ -14,7 +14,6 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.cca.entity.EnshroudedComponent;
-import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.component.KatanaComponent;
 import net.the_hero_robot.redemption.impl.index.RNDataComponents;
 import net.the_hero_robot.redemption.impl.index.RNParticles;
@@ -72,7 +71,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @Inject(method = "tick", at = @At("HEAD"))
     private void redemption$playerTicker(CallbackInfo ci) {
         PlayerEntity player = (PlayerEntity)(Object)this;
-        if (player.getStackInHand(player.getActiveHand()).isIn(RNItemTags.KATANAS) && player.isUsingItem() && JudgementComponent.isJudgement(player)) {
+        if (player.getStackInHand(player.getActiveHand()).isIn(RNItemTags.KATANAS) && player.isUsingItem() && RNUtil.isGeneralJudge(player)) {
             this.getWorld().addParticle(ParticleTypes.SCULK_SOUL, true, player.getX(), player.getY(), player.getZ(), 0, 0, 0);
         }
     }

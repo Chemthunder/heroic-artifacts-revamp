@@ -75,6 +75,8 @@ dependencies {
         exclude group: "me.fallenbreath"
     }
 
+    modCompileOnly files("libs/collision-point-7.22.jar")
+
     // MixinSquared
     include(implementation(annotationProcessor("com.github.bawnorton.mixinsquared:mixinsquared-fabric:${project.mixinsquared_version}")))
 

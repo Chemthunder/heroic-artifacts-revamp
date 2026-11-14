@@ -10,8 +10,10 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.World;
+import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.index.data.RNDamageTypes;
+import net.the_hero_robot.redemption.impl.util.RNUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -50,21 +52,33 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
         }
     }
 
+    @WrapMethod(method = "damage")
+    private boolean redemption$reverseDamage(DamageSource source, float amount, Operation<Boolean> original) {
+        CorruptedComponent component = CorruptedComponent.KEY.get(this);
+        if (component.isCrowned() && component.getReverseTicks() > 0) {
+            if (source.getAttacker() instanceof LivingEntity attacker) {
+                attacker.damage(source, amount);
+            }
 
+            return false;
+        }
+
+        return original.call(source, amount);
+    }
 
     @ModifyReturnValue(method = "getMaxHealth", at = @At("RETURN"))
     private float redemption$judgeMaxHealth(float original) {
-        return JudgementComponent.isJudgement(this) ? 40.0F : original;
+        return RNUtil.isGeneralJudge(this) ? 40.0F : original;
     }
 
     @WrapMethod(method = "heal")
     private void redemption$judgeBoostedHeal(float amount, Operation<Void> original) {
-        original.call(JudgementComponent.isJudgement(this) ? amount * 1.8F : amount);
+        original.call(RNUtil.isGeneralJudge(this) ? amount * 1.8F : amount);
     }
 
     @WrapMethod(method = "canTarget(Lnet/minecraft/entity/LivingEntity;)Z")
     private boolean redemption$canTarget(LivingEntity target, Operation<Boolean> original) {
-        if (this.getCommandTags().contains("courtling") && JudgementComponent.isJudgement(target)) {
+        if (this.getCommandTags().contains("courtling") && RNUtil.isGeneralJudge(target)) {
             return false;
         }
 

@@ -8,9 +8,9 @@ import net.minecraft.client.render.entity.model.BipedEntityModel;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
-import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.component.KatanaComponent;
 import net.the_hero_robot.redemption.impl.index.RNDataComponents;
+import net.the_hero_robot.redemption.impl.util.RNUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -36,7 +36,7 @@ public abstract class PlayerEntityRendererMixin extends LivingEntityRenderer<Abs
             cir.setReturnValue(BipedEntityModel.ArmPose.BLOCK);
         }
 
-        if (component.bladeType() == KatanaComponent.BladeType.KATANA && player.getActiveItem() == stack && JudgementComponent.isJudgement(player)) {
+        if (component.bladeType() == KatanaComponent.BladeType.KATANA && player.getActiveItem() == stack && RNUtil.isGeneralJudge(player)) {
             cir.setReturnValue(BipedEntityModel.ArmPose.CROSSBOW_HOLD);
         }
     }

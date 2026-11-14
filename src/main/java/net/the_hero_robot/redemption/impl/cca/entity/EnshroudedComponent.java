@@ -15,11 +15,14 @@ import org.ladysnake.cca.api.v3.component.tick.CommonTickingComponent;
  * @author Chemthunder
  */
 public class EnshroudedComponent implements AutoSyncedComponent, CommonTickingComponent {
-    public static final ComponentKey<EnshroudedComponent> KEY = ComponentRegistry.getOrCreate(Redemption.id("shrouded"), EnshroudedComponent.class);
+    public static final ComponentKey<EnshroudedComponent> KEY = ComponentRegistry.getOrCreate(Redemption.id("enshrouded"), EnshroudedComponent.class);
     private final PlayerEntity player;
 
     private boolean shrouded = false;
+    private static final String SHROUDED_KEY = "Shrouded";
+
     private int cooldown = 0;
+    private static final String COOLDOWN_KEY = "Cooldown";
 
     public EnshroudedComponent(PlayerEntity player) {
         this.player = player;
@@ -39,13 +42,13 @@ public class EnshroudedComponent implements AutoSyncedComponent, CommonTickingCo
     }
 
     public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        shrouded = nbt.getBoolean("Shrouded");
-        cooldown = nbt.getInt("Cooldown");
+        shrouded = nbt.getBoolean(SHROUDED_KEY);
+        cooldown = nbt.getInt(COOLDOWN_KEY);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        nbt.putBoolean("Shrouded", shrouded);
-        nbt.putInt("Cooldown", cooldown);
+        nbt.putBoolean(SHROUDED_KEY, shrouded);
+        nbt.putInt(COOLDOWN_KEY, cooldown);
     }
 
     public boolean isShrouded() {

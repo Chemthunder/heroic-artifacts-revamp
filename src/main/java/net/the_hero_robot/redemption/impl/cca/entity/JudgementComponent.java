@@ -30,7 +30,10 @@ public class JudgementComponent implements AutoSyncedComponent, CommonTickingCom
     private final PlayerEntity player;
 
     private boolean judgement = false;
+    private static final String JUDGEMENT_KEY = "Judgement";
+
     private int monologueTicks = 0;
+    private static final String MONOLOGUE_TICKS_KEY = "MonologueTicks";
 
     public JudgementComponent(PlayerEntity player) {
         this.player = player;
@@ -38,16 +41,6 @@ public class JudgementComponent implements AutoSyncedComponent, CommonTickingCom
 
     public void sync() {
         KEY.sync(player);
-    }
-
-    public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        judgement = nbt.getBoolean("Judgement");
-        monologueTicks = nbt.getInt("MonologueTicks");
-    }
-
-    public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        nbt.putBoolean("Judgement", judgement);
-        nbt.putInt("MonologueTicks", monologueTicks);
     }
 
     public void tick() {
@@ -70,6 +63,16 @@ public class JudgementComponent implements AutoSyncedComponent, CommonTickingCom
                 beginKillAnim(player.getWorld());
             }
         }
+    }
+
+    public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        judgement = nbt.getBoolean(JUDGEMENT_KEY);
+        monologueTicks = nbt.getInt(MONOLOGUE_TICKS_KEY);
+    }
+
+    public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
+        nbt.putBoolean(JUDGEMENT_KEY, judgement);
+        nbt.putInt(MONOLOGUE_TICKS_KEY, monologueTicks);
     }
 
     public void beginKillAnim(World world) {

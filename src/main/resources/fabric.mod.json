@@ -39,11 +39,13 @@
     ],
     "custom": {
         "cardinal-components": [
-            "redemption:shrouded",
+            "redemption:corrupted",
+            "redemption:enshrouded",
+            "redemption:fractured",
             "redemption:judgement",
+
             "redemption:flash",
             "redemption:judge_flash",
-            "redemption:fractured",
 
             "redemption:petrification"
         ]

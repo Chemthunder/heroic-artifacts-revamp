@@ -30,6 +30,7 @@ public class RNModelProvider extends FabricModelProvider {
 
         generator.register(RNItems.COURT_GLASS, Models.GENERATED);
         generator.register(RNItems.HUNTERS_GLASS, Models.GENERATED);
+        generator.register(RNItems.CORRUPTED_COURT_GLASS, Models.GENERATED);
 
         generator.register(RNItems.FRACTURED_ORB, Models.GENERATED);
         generator.register(RNItems.ICE_CREAM, RNModels.HANDHELD_FLIPPED);

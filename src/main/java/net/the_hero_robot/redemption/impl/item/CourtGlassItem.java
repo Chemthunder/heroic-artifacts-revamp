@@ -11,7 +11,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
@@ -86,9 +85,7 @@ public class CourtGlassItem extends Item implements ColorableItem {
                 screenShaker.addScreenShake(5, 1);
             }
 
-            for (ServerPlayerEntity serverPlayer : serverWorld.getPlayers()) {
-                serverPlayer.sendMessage(Text.translatable(player.getNameForScoreboard()).append(Text.literal(" was crowned for Judgement")), false);
-            }
+            serverWorld.getServer().getPlayerManager().broadcast(Text.translatable("text.redemption.judgement_crowned".formatted(player.getNameForScoreboard())), false);
         }
     }
 

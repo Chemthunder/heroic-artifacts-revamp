@@ -40,7 +40,6 @@ import net.minecraft.util.math.Box;
 import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.Redemption;
-import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.component.AshiroComponent;
 import net.the_hero_robot.redemption.impl.component.KatanaComponent;
 import net.the_hero_robot.redemption.impl.index.RNDataComponents;
@@ -216,7 +215,7 @@ public class KatanaItem extends Item implements ColorableItem, ModelVaryingItem,
                 user.playSound(RNSounds.KATANA_UNSHEATHE, 1.0F, (float) (1.0F + user.getRandom().nextGaussian() / 10.0F));
 
                 return TypedActionResult.success(user.getStackInHand(hand), world.isClient);
-            } else if (component.bladeType() == KatanaComponent.BladeType.KATANA && JudgementComponent.isJudgement(user)) {
+            } else if (component.bladeType() == KatanaComponent.BladeType.KATANA && RNUtil.isGeneralJudge(user)) {
                 user.setVelocity(user.getRotationVector().multiply(3));
                 user.velocityModified = true;
 

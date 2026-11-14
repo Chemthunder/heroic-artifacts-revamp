@@ -97,6 +97,9 @@ public interface RNItems {
     Item HUNTERS_GLASS = ITEMS.register("hunters_glass", HuntersCourtGlassItem::new, new RedemptionItemSettings()
             .maxCount(1));
 
+    Item CORRUPTED_COURT_GLASS = ITEMS.register("corrupted_court_glass", CorruptedCourtGlassItem::new, new RedemptionItemSettings()
+            .maxCount(1));
+
 
     // Misc
     Item FRACTURED_ORB = ITEMS.register("fractured_orb", FracturedOrbItem::new, new Item.Settings()
@@ -116,6 +119,7 @@ public interface RNItems {
         // Colors
         modifyItemNameColor(HUNTERS_GLASS, 0xFFb73aaa);
         modifyItemNameColor(COURT_GLASS, 0xFF517bb2);
+        modifyItemNameColor(CORRUPTED_COURT_GLASS, 0xFF6daade);
     }
 
     private static void addFoodEntries(FabricItemGroupEntries entries) {

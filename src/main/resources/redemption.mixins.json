@@ -12,6 +12,7 @@
         "PlayerEntityMixin",
         "RepairItemRecipeMixin",
         "compat.acornlib.ItemRegistrantMixin",
+        "compat.collisionpoint.AfterlightWhitelistMixin",
         "compat.xaerominimap.RadarRendererMixin"
     ],
     "client": [
@@ -20,7 +21,8 @@
         "client.EntityRenderDispatcherMixin",
         "client.InGameHudOverlay",
         "client.LivingEntityRendererMixin",
-        "client.PlayerEntityRendererMixin"
+        "client.PlayerEntityRendererMixin",
+        "compat.collisionpoint.AfterlightWhitelistClientMixin"
     ],
     "injectors": {
         "defaultRequire": 1

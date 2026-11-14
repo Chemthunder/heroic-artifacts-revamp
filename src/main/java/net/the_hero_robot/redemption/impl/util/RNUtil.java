@@ -3,6 +3,7 @@ package net.the_hero_robot.redemption.impl.util;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.component.ComponentType;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -11,6 +12,8 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
+import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
+import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.component.KatanaComponent;
 import net.the_hero_robot.redemption.impl.index.RNItems;
 import org.joml.Vector4i;
@@ -63,5 +66,9 @@ public class RNUtil {
         } else {
             return itemId.withPath("sheathed_" + katanaType.id + "_katana").withPrefixedPath(itemPrefix ? "item/" : "");
         }
+    }
+
+    public static boolean isGeneralJudge(Entity entity) {
+        return JudgementComponent.isJudgement(entity) || CorruptedComponent.isCrowned(entity);
     }
 }
