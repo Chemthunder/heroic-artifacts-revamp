@@ -41,5 +41,16 @@
             "redemption:event/sonar_ping"
         ],
         "subtitle": "redemption.subtitles.event.sonar_ping"
+    },
+
+    "event.enable_defense": {
+        "sounds": [
+            "redemption:event/enable_defense"
+        ]
+    },
+    "event.hit_defense": {
+        "sounds": [
+            "redemption:event/hit_defense"
+        ]
     }
 }

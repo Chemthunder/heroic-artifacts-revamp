@@ -9,7 +9,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.thrown.ThrownEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.predicate.entity.EntityPredicates;
-import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.index.RNEntities;
@@ -40,18 +39,19 @@ public class ImmolationFlamesEntity extends ThrownEntity {
     public void tick() {
         super.tick();
 
-        if (this.getWorld() instanceof ServerWorld serverWorld) {
+        if (this.getWorld().isClient) {
             for (int i = 0; i < 3; i++) {
-                serverWorld.spawnParticles(ParticleTypes.FLAME,
-                        this.getX(),
-                        this.getY(),
-                        this.getZ(),
-                        5,
-                        0.3,
-                        0.3,
-                        0.3,
-                        0
-                );
+                float xOffset = this.random.nextBetween(-30, 30) / 10.0F;
+                float yOffset = this.random.nextBetween(-30, 30) / 10.0F;
+                float zOffset = this.random.nextBetween(-30, 30) / 10.0F;
+
+                for (int j = 0; j < 5; j++) {
+                    this.getWorld().addParticle(
+                            ParticleTypes.FLAME,
+                            this.getX() + xOffset, this.getY() + yOffset, this.getZ() + zOffset,
+                            0.3, 0.3, 0.3
+                    );
+                }
             }
         }
 

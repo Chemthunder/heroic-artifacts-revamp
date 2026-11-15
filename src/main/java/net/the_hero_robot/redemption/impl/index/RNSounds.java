@@ -20,5 +20,8 @@ public interface RNSounds {
     SoundEvent EVENT_PING = SOUNDS.register("event.ping");
     SoundEvent EVENT_SONAR_PING = SOUNDS.register("event.sonar_ping");
 
+    SoundEvent EVENT_ENABLE_DEFENSE = SOUNDS.register("event.enable_defense");
+    SoundEvent EVENT_HIT_DEFENSE = SOUNDS.register("event.hit_defense");
+
     static void init() {}
 }

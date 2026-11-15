@@ -1,6 +1,8 @@
 package net.the_hero_robot.redemption.impl.cca.entity;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -37,6 +39,18 @@ public class CorruptedComponent implements AutoSyncedComponent, CommonTickingCom
             if (reverseTicks == 0) {
                 sync();
             }
+        }
+    }
+
+    public void serverTick() {
+        CommonTickingComponent.super.serverTick();
+
+        if (crowned && !player.hasStatusEffect(StatusEffects.RESISTANCE)) {
+            player.addStatusEffect(new StatusEffectInstance(
+                    StatusEffects.RESISTANCE,
+                    20 * 20, 0,
+                    true, false)
+            );
         }
     }
 

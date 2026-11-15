@@ -9,7 +9,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * @author All
+ * @author AcoYT
+ * @author Chemthunder
+ * @author Vbinnie
  */
 public class Redemption implements ModInitializer {
     public static final String MOD_ID = "redemption";

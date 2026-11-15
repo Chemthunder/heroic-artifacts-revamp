@@ -9,9 +9,11 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.sound.SoundCategory;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
+import net.the_hero_robot.redemption.impl.index.RNSounds;
 import net.the_hero_robot.redemption.impl.index.data.RNDamageTypes;
 import net.the_hero_robot.redemption.impl.util.RNUtil;
 import org.spongepowered.asm.mixin.Mixin;
@@ -58,6 +60,11 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
         if (component != null && component.isCrowned() && component.getReverseTicks() > 0) {
             if (source.getAttacker() instanceof LivingEntity attacker) {
                 attacker.damage(source, amount);
+                getWorld().playSound(
+                        null,
+                        attacker.getX(), attacker.getY(), attacker.getZ(),
+                        RNSounds.EVENT_HIT_DEFENSE, SoundCategory.PLAYERS
+                );
             }
 
             return false;

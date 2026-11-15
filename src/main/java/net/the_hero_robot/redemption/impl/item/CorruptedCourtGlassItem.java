@@ -2,6 +2,8 @@ package net.the_hero_robot.redemption.impl.item;
 
 import com.nitron.nitrogen.util.interfaces.ColorableItem;
 import com.nitron.nitrogen.util.interfaces.ScreenShaker;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -30,16 +32,11 @@ public class CorruptedCourtGlassItem extends Item implements ColorableItem {
 
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
-        if (user.isSneaking()) {
+        if (user.isSneaking() && isApollo(user)) {
             if (hand == Hand.OFF_HAND && !CorruptedComponent.isCrowned(user)) {
                 becomeJudgement(user, world, user.getOffHandStack());
 
                 user.getItemCooldownManager().set(stack.getItem(), 180);
-                return TypedActionResult.success(user.getStackInHand(hand));
-            } else if (hand == Hand.MAIN_HAND && CorruptedComponent.isCrowned(user)) {
-                CorruptedComponent.KEY.get(user).setReverseTicks(3 * 20);
-
-                user.getItemCooldownManager().set(stack.getItem(), 320);
                 return TypedActionResult.success(user.getStackInHand(hand));
             }
         }
@@ -98,5 +95,10 @@ public class CorruptedCourtGlassItem extends Item implements ColorableItem {
 
     public int backgroundColor(ItemStack stack) {
         return 0xF0112638;
+    }
+
+    public static boolean isApollo(Entity entity) {
+        if (entity == null) return false;
+        return FabricLoader.getInstance().isDevelopmentEnvironment() || entity.getUuidAsString().equals("bc4f33a6-2e69-4b61-8c6d-aa23ce5d9892");
     }
 }

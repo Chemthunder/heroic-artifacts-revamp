@@ -1,4 +1,4 @@
-package net.the_hero_robot.redemption.impl.event.client;
+package net.the_hero_robot.redemption.impl.client.event;
 
 import net.acoyt.acornlib.api.event.CustomRiptideEvent;
 import net.minecraft.entity.player.PlayerEntity;
