@@ -85,7 +85,7 @@ public class CourtGlassItem extends Item implements ColorableItem {
                 screenShaker.addScreenShake(5, 1);
             }
 
-            serverWorld.getServer().getPlayerManager().broadcast(Text.translatable("text.redemption.judgement_crowned".formatted(player.getNameForScoreboard())), false);
+            serverWorld.getServer().getPlayerManager().broadcast(Text.translatable("text.redemption.judgement_crowned", player.getDisplayName()), false);
         }
     }
 

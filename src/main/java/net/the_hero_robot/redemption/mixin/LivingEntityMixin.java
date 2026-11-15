@@ -54,8 +54,8 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
 
     @WrapMethod(method = "damage")
     private boolean redemption$reverseDamage(DamageSource source, float amount, Operation<Boolean> original) {
-        CorruptedComponent component = CorruptedComponent.KEY.get(this);
-        if (component.isCrowned() && component.getReverseTicks() > 0) {
+        CorruptedComponent component = CorruptedComponent.KEY.getNullable(this);
+        if (component != null && component.isCrowned() && component.getReverseTicks() > 0) {
             if (source.getAttacker() instanceof LivingEntity attacker) {
                 attacker.damage(source, amount);
             }

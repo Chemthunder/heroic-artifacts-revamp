@@ -60,6 +60,10 @@ public class RNLanguageProvider extends OrganizedLanguageProvider {
         builder.add("tooltip.redemption.court_glass.1", "time and time again from one Judge to the next.");
         builder.add("tooltip.redemption.court_glass.2", "It's your turn now.");
 
+        builder.add("tooltip.redemption.corrupted_court_glass.0", "An ancient artifact that has been passed down");
+        builder.add("tooltip.redemption.corrupted_court_glass.1", "time and time again from one Judge to the next.");
+        builder.add("tooltip.redemption.corrupted_court_glass.2", "You stole it from me. This act will be repaid in blood.");
+
         builder.add("tooltip.redemption.hunters_glass.0", "An artifact from a time long ago.");
         builder.add("tooltip.redemption.hunters_glass.1", "It was said to be once wielded by the Last Judge.");
         builder.add("tooltip.redemption.hunters_glass.2", "Now, it's in your hands. Don't let her down.");

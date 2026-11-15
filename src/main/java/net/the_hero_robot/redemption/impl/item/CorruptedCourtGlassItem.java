@@ -76,27 +76,27 @@ public class CorruptedCourtGlassItem extends Item implements ColorableItem {
                 screenShaker.addScreenShake(5, 1);
             }
 
-            serverWorld.getServer().getPlayerManager().broadcast(Text.translatable("text.redemption.judgement_forced".formatted(player.getNameForScoreboard())), false);
+            serverWorld.getServer().getPlayerManager().broadcast(Text.translatable("text.redemption.judgement_forced", player.getDisplayName()), false);
         }
     }
 
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
         for (int i = 0; i < 3; i++) {
-            tooltip.add(Text.translatable("tooltip.redemption.court_glass." + i).withColor(0xFF26bdbd));
+            tooltip.add(Text.translatable("tooltip.redemption.corrupted_court_glass." + i).withColor(0xFF6daade));
         }
 
         super.appendTooltip(stack, context, tooltip, type);
     }
 
     public int startColor(ItemStack stack) {
-        return 0xFF00fbff;
+        return 0xFF6daade;
     }
 
     public int endColor(ItemStack stack) {
-        return 0xFF153030;
+        return 0xFF31506c;
     }
 
     public int backgroundColor(ItemStack stack) {
-        return 0xF0040a0a;
+        return 0xF0112638;
     }
 }

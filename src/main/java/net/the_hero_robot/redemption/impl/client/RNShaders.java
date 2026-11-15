@@ -27,12 +27,21 @@ public class RNShaders {
 
     public static void init() {
         WorldRenderEvents.END.register(ctx -> {
-            if (prevShiftX != shiftX || prevShiftY != shiftY) {
+            float lerpedX = MathHelper.lerp(ctx.tickCounter().getTickDelta(false), prevShiftX, shiftX);
+            float lerpedY = MathHelper.lerp(ctx.tickCounter().getTickDelta(false), prevShiftY, shiftY);
+            if (lerpedX != 0.0F || lerpedY != 0.0F || prevShiftX != lerpedX || prevShiftY != lerpedY) {
                 runFracturedPipeline();
             }
 
             prevShiftX = shiftX;
             prevShiftY = shiftY;
+
+            if (component != null && component.getProgress() > 0.0F) {
+                shiftX += 0.0005F;
+            } else {
+                shiftX = 0.0F;
+                shiftY = 0.0F;
+            }
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -44,10 +53,6 @@ public class RNShaders {
 
             if (player != null) {
                 component = FracturedComponent.KEY.get(player);
-            }
-
-            if (component != null) {
-                shiftX = MathHelper.sin(component.getProgress());
             }
         });
     }
