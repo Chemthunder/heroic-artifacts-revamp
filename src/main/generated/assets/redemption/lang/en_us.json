@@ -51,6 +51,8 @@
   "key.redemption.use_immolation": "Use Immolation",
   "lore.courtling": "Courtling",
   "tag.item.redemption.katanas": "Katanas",
+  "text.redemption.cooldown_end": "Defense is no longer on cooldown",
+  "text.redemption.defense_cooldown": "Defense is still on cooldown",
   "text.redemption.judgement_crowned": "%s was crowned for Judgement",
   "text.redemption.judgement_forced": "%s forced themself into Judgement",
   "tooltip.redemption.corrupted_court_glass.0": "An ancient artifact that has been passed down",

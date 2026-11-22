@@ -79,5 +79,8 @@ public class RNLanguageProvider extends OrganizedLanguageProvider {
 
         builder.add("text.redemption.judgement_crowned", "%s was crowned for Judgement");
         builder.add("text.redemption.judgement_forced", "%s forced themself into Judgement");
+
+        builder.add("text.redemption.defense_cooldown", "Defense is still on cooldown");
+        builder.add("text.redemption.cooldown_end", "Defense is no longer on cooldown");
     }
 }

@@ -6,6 +6,7 @@ import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.text.Text;
 import net.the_hero_robot.redemption.impl.Redemption;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
@@ -24,6 +25,8 @@ public class CorruptedComponent implements AutoSyncedComponent, CommonTickingCom
 
     private int reverseTicks = 0;
     private static final String REVERSE_TICKS_KEY = "ReverseTicks";
+    private int cooldown = 0;
+    private static final String COOLDOWN_KEY = "Cooldown";
 
     public CorruptedComponent(PlayerEntity player) {
         this.player = player;
@@ -38,6 +41,17 @@ public class CorruptedComponent implements AutoSyncedComponent, CommonTickingCom
             reverseTicks--;
             if (reverseTicks == 0) {
                 sync();
+            }
+        }
+
+        if (cooldown > 0) {
+            cooldown--;
+            if (cooldown == 0) {
+                sync();
+
+                if (player.isMainPlayer()) {
+                    player.sendMessage(Text.translatable("text.redemption.cooldown_end"), true);
+                }
             }
         }
     }
@@ -57,11 +71,13 @@ public class CorruptedComponent implements AutoSyncedComponent, CommonTickingCom
     public void readFromNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         crowned = nbt.getBoolean(CROWNED_KEY);
         reverseTicks = nbt.getInt(REVERSE_TICKS_KEY);
+        cooldown = nbt.getInt(COOLDOWN_KEY);
     }
 
     public void writeToNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
         nbt.putBoolean(CROWNED_KEY, crowned);
         nbt.putInt(REVERSE_TICKS_KEY, reverseTicks);
+        nbt.putInt(COOLDOWN_KEY, cooldown);
     }
 
     public boolean isCrowned() {
@@ -79,6 +95,20 @@ public class CorruptedComponent implements AutoSyncedComponent, CommonTickingCom
 
     public void setReverseTicks(int reverseTicks) {
         this.reverseTicks = reverseTicks;
+        sync();
+    }
+
+    public int getCooldown() {
+        return cooldown;
+    }
+
+    public void setCooldown(int cooldown) {
+        this.cooldown = cooldown;
+    }
+
+    public void useAbility() {
+        reverseTicks = 4 * 20;
+        cooldown = 45 * 20;
         sync();
     }
 
