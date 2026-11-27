@@ -1,12 +1,12 @@
 package net.the_hero_robot.arcane_kings.impl.util;
 
-import net.acoyt.acornlib.impl.util.AcornUtil;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.the_hero_robot.arcane_kings.impl.ArcaneKingsClient;
 import net.the_hero_robot.arcane_kings.impl.client.PetrificationHandler;
 import org.lwjgl.glfw.GLFW;
 
@@ -37,7 +37,7 @@ public class AKKeyBindings {
 
     private static void handleKeyPresses(MinecraftClient client) {
         ClientPlayerEntity player = client.player;
-        if (!AcornUtil.isAco(player)) return;
+        if (!ArcaneKingsClient.isLocalType(KingType.ENCHANTMENT)) return;
 
         PetrificationHandler.tickKeybindPresses(client, player);
     }
