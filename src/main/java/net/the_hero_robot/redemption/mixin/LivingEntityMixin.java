@@ -9,6 +9,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
@@ -33,13 +34,13 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
 
     @Inject(method = "tryUseTotem", at = @At("RETURN"), cancellable = true)
     private void redemption$deathEffect(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
-        LivingEntity living = (LivingEntity)(Object)this;
+        LivingEntity living = (LivingEntity) (Object) this;
 
         if (living instanceof PlayerEntity player) {
             JudgementComponent judge = JudgementComponent.KEY.get(player);
 
-            if (JudgementComponent.isJudgement(player) && !cir.getReturnValue()) {
-                if (!source.isOf(RNDamageTypes.DESCEND)) {
+            if (!cir.getReturnValue() && JudgementComponent.isJudgement(player)) {
+                if (source != null && !source.isOf(RNDamageTypes.DESCEND)) {
                     player.setHealth(player.getMaxHealth());
                     player.setVelocity(0, 0.3, 0);
                     player.velocityModified = true;
@@ -57,8 +58,15 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
     @WrapMethod(method = "damage")
     private boolean redemption$reverseDamage(DamageSource source, float amount, Operation<Boolean> original) {
         CorruptedComponent component = CorruptedComponent.KEY.getNullable(this);
-        if (component != null && component.isCrowned() && component.getReverseTicks() > 0) {
-            if (source.getAttacker() instanceof LivingEntity attacker) {
+        if (source != null && component != null && component.isCrowned() && component.getReverseTicks() > 0) {
+            LivingEntity attacker = null;
+            if (source.getAttacker() instanceof LivingEntity living) {
+                attacker = living;
+            } else if (source.getSource() instanceof ProjectileEntity entity && entity.getOwner() instanceof LivingEntity living) {
+                attacker = living;
+            }
+
+            if (attacker != null) {
                 attacker.damage(source, amount);
                 getWorld().playSound(
                         null,

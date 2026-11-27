@@ -20,7 +20,7 @@ public abstract class MobEntityMixin extends LivingEntity {
 
     @ModifyReturnValue(method = "getTarget", at = @At("RETURN"))
     public LivingEntity redemption$getTarget(LivingEntity target) {
-        if (RNUtil.isGeneralJudge(target) && this.getCommandTags().contains("courtling")) {
+        if (this.getCommandTags().contains("courtling") && RNUtil.isGeneralJudge(target)) {
             return null;
         }
 

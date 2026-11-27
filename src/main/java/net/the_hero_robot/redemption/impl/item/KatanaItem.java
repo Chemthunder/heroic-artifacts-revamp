@@ -112,14 +112,19 @@ public class KatanaItem extends Item implements ColorableItem, ModelVaryingItem,
         }
     }
 
-    public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
-        KatanaComponent component = KatanaComponent.get(stack);
-        KatanaComponent.BladeType bladeType = component.bladeType();
-        if (stack.get(DataComponentTypes.ATTRIBUTE_MODIFIERS) != createAttributeModifiers(bladeType)) {
-            stack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, createAttributeModifiers(bladeType));
-        }
+//    public void inventoryTick(ItemStack stack, World world, Entity entity, int slot, boolean selected) {
+//        KatanaComponent component = KatanaComponent.get(stack);
+//        KatanaComponent.BladeType bladeType = component.bladeType();
+//        if (stack.get(DataComponentTypes.ATTRIBUTE_MODIFIERS) != createAttributeModifiers(bladeType)) {
+//            stack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, createAttributeModifiers(bladeType));
+//        }
+//
+//        super.inventoryTick(stack, world, entity, slot, selected);
+//    }
 
-        super.inventoryTick(stack, world, entity, slot, selected);
+    public void postProcessComponents(ItemStack stack) {
+        super.postProcessComponents(stack);
+        stack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, createAttributeModifiers(KatanaComponent.get(stack).bladeType()));
     }
 
     public Text getName(ItemStack stack) {
@@ -299,15 +304,18 @@ public class KatanaItem extends Item implements ColorableItem, ModelVaryingItem,
                 && component.bladeType() == KatanaComponent.BladeType.SHEATH
                 && cursorStack.contains(RNDataComponents.KATANA) && cursorComponent.bladeType() == KatanaComponent.BladeType.KATANA
         ) {
-            if (player.getInventory().contains(itemStack -> component.material().isEmpty() || component.material().test(itemStack))) {
+            boolean bl = player.getInventory().contains(itemStack -> component.material().isEmpty() || component.material().test(itemStack));
+            if (player.isCreative() || bl) {
                 cursorStack.decrement(1);
                 stack.set(RNDataComponents.KATANA, component.withBladeType(KatanaComponent.BladeType.SHEATHED));
 
-                for (int i = 0; i < player.getInventory().size(); i++) {
-                    ItemStack itemStack = player.getInventory().getStack(i);
-                    if (component.material().isEmpty() || component.material().test(itemStack)) {
-                        itemStack.decrementUnlessCreative(1, player);
-                        break;
+                if (bl) {
+                    for (int i = 0; i < player.getInventory().size(); i++) {
+                        ItemStack itemStack = player.getInventory().getStack(i);
+                        if (component.material().isEmpty() || component.material().test(itemStack)) {
+                            itemStack.decrementUnlessCreative(1, player);
+                            break;
+                        }
                     }
                 }
 
@@ -327,18 +335,18 @@ public class KatanaItem extends Item implements ColorableItem, ModelVaryingItem,
     }
 
     public int startColor(ItemStack stack) {
-        Vector4i colors = stack.getOrDefault(RNDataComponents.COLORS, new Vector4i());
-        return colors.y;
+        Vector4i colors = stack.get(RNDataComponents.COLORS);
+        return colors != null ? colors.y : 0;
     }
 
     public int endColor(ItemStack stack) {
-        Vector4i colors = stack.getOrDefault(RNDataComponents.COLORS, new Vector4i());
-        return colors.z;
+        Vector4i colors = stack.get(RNDataComponents.COLORS);
+        return colors != null ? colors.z : 0;
     }
 
     public int backgroundColor(ItemStack stack) {
-        Vector4i colors = stack.getOrDefault(RNDataComponents.COLORS, new Vector4i());
-        return colors.w;
+        Vector4i colors = stack.get(RNDataComponents.COLORS);
+        return colors != null ? colors.w : 0;
     }
 
     public boolean allowComponentsUpdateAnimation(PlayerEntity player, Hand hand, ItemStack oldStack, ItemStack newStack) {

@@ -3,19 +3,26 @@ package net.the_hero_robot.redemption.impl.util;
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.component.ComponentType;
+import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.Ownable;
+import net.minecraft.entity.passive.HorseEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.registry.Registries;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Util;
 import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
 import net.the_hero_robot.redemption.impl.cca.entity.JudgementComponent;
 import net.the_hero_robot.redemption.impl.component.KatanaComponent;
 import net.the_hero_robot.redemption.impl.index.RNItems;
+import net.the_hero_robot.redemption.impl.item.KatanaItem;
 import org.joml.Vector4i;
 
 import java.util.List;
@@ -36,6 +43,10 @@ public class RNUtil {
     public static <T> ItemStack copy(ItemStack stack, ComponentType<T> type, T value) {
         ItemStack itemStack = stack.copy();
         itemStack.set(type, value);
+        if (value instanceof KatanaComponent component) {
+            itemStack.set(DataComponentTypes.ATTRIBUTE_MODIFIERS, KatanaItem.createAttributeModifiers(component.bladeType()));
+        }
+
         return itemStack;
     }
 
@@ -70,5 +81,10 @@ public class RNUtil {
 
     public static boolean isGeneralJudge(Entity entity) {
         return JudgementComponent.isJudgement(entity) || CorruptedComponent.isCrowned(entity);
+    }
+
+    public static boolean isValidEntityForKill(LivingEntity living) {
+        boolean isOwned = (living instanceof Ownable ownable && ownable.getOwner() != null) || living instanceof HorseEntity;
+        return living.isAlive() && !living.isRemoved() && !living.isSpectator() && !(living instanceof PlayerEntity) && !isOwned && !living.getType().isIn(TagKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of("putrid", "unkillable")));
     }
 }

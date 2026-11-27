@@ -1,12 +1,12 @@
 package net.the_hero_robot.redemption.impl;
 
+import com.mojang.logging.LogUtils;
 import net.acoyt.acornlib.api.ALib;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import net.the_hero_robot.redemption.impl.index.*;
 import net.the_hero_robot.redemption.impl.networking.RedemptionNetworking;
 import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * @author AcoYT
@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
  */
 public class Redemption implements ModInitializer {
     public static final String MOD_ID = "redemption";
-    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public void onInitialize() {
         /* AcornLib */

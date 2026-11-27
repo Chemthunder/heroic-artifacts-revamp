@@ -13,6 +13,7 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.index.RNEntities;
 import net.the_hero_robot.redemption.impl.index.data.RNDamageTypes;
+import net.the_hero_robot.redemption.impl.util.RNUtil;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -26,10 +27,6 @@ public class ImmolationFlamesEntity extends ThrownEntity {
         super(entityType, world);
     }
 
-    public ImmolationFlamesEntity(World world) {
-        super(RNEntities.IMMOLATION_FLAMES, world);
-    }
-
     public ImmolationFlamesEntity(LivingEntity owner, World world) {
         super(RNEntities.IMMOLATION_FLAMES, owner, world);
     }
@@ -40,28 +37,30 @@ public class ImmolationFlamesEntity extends ThrownEntity {
         super.tick();
 
         if (this.getWorld().isClient) {
-            for (int i = 0; i < 3; i++) {
-                float xOffset = this.random.nextBetween(-30, 30) / 10.0F;
-                float yOffset = this.random.nextBetween(-30, 30) / 10.0F;
-                float zOffset = this.random.nextBetween(-30, 30) / 10.0F;
+            for (int i = 0; i < 4; i++) {
+                float xOffset = this.random.nextBetween(-10, 10) / 15.0F;
+                float yOffset = this.random.nextBetween(-10, 10) / 15.0F;
+                float zOffset = this.random.nextBetween(-10, 10) / 15.0F;
 
                 for (int j = 0; j < 5; j++) {
                     this.getWorld().addParticle(
                             ParticleTypes.FLAME,
                             this.getX() + xOffset, this.getY() + yOffset, this.getZ() + zOffset,
-                            0.3, 0.3, 0.3
+                            0.0, 0.025, 0.0
                     );
                 }
             }
         }
 
-        for (PlayerEntity player : this.getWorld().getEntitiesByClass(PlayerEntity.class, this.getBoundingBox().expand(0.2), player -> EntityPredicates.EXCEPT_CREATIVE_OR_SPECTATOR.test(player) && !isOwner(player))) {
-            player.damage(RNDamageTypes.create(player.getWorld(), RNDamageTypes.IMMOLATION, this.getOwner()), Float.MAX_VALUE);
-            this.discard();
-            break;
+        for (LivingEntity living : this.getWorld().getEntitiesByClass(LivingEntity.class, this.getBoundingBox().expand(0.2), living -> EntityPredicates.EXCEPT_CREATIVE_OR_SPECTATOR.test(living) && !isOwner(living) && RNUtil.isValidEntityForKill(living))) {
+            living.damage(RNDamageTypes.create(living.getWorld(), RNDamageTypes.IMMOLATION, this.getOwner()), Float.MAX_VALUE);
+            if (living instanceof PlayerEntity) {
+                this.discard();
+                break;
+            }
         }
 
-        if (this.age > MAX_AGE) {
+        if (this.age >= MAX_AGE) {
             this.discard();
         }
     }

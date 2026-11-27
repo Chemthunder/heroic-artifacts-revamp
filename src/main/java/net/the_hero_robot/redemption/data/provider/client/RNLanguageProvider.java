@@ -71,6 +71,7 @@ public class RNLanguageProvider extends OrganizedLanguageProvider {
         builder.add("key.categories.redemption", "Redemption");
         builder.add("key.redemption.use_immolation", "Use Immolation");
         builder.add("key.redemption.switch_gamemode", "Switch Game Mode");
+        builder.add("key.redemption.use_defense", "Use Defense");
 
         builder.add("key.categories.arcane_kings", "Arcane Kings");
         builder.add("key.arcane_kings.petrify_target", "Petrify Target");

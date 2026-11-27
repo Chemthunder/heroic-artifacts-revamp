@@ -16,7 +16,7 @@ public interface RNEntities {
 
     EntityType<ImmolationFlamesEntity> IMMOLATION_FLAMES = ENTITIES.register("immolation_flames",
             EntityType.Builder.<ImmolationFlamesEntity>create(ImmolationFlamesEntity::new, SpawnGroup.MISC)
-                    .dimensions(0.7f, 0.7f)
+                    .dimensions(0.7F, 0.7F)
                     .maxTrackingRange(4)
                     .trackingTickInterval(10));
 

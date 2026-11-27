@@ -44,12 +44,12 @@ public abstract class PlayerEntityMixin extends LivingEntity {
 
     @Inject(method = "attack", at = @At("TAIL"))
     private void redemption$disableShroudUponAttack(Entity target, CallbackInfo ci) {
-        redemption$disableCloak((PlayerEntity)(Object)this);
+        redemption$disableCloak((PlayerEntity) (Object) this);
     }
 
     @Inject(method = "damage", at = @At("TAIL"))
     private void redemption$disableShroudUponDamage(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        redemption$disableCloak((PlayerEntity)(Object)this);
+        redemption$disableCloak((PlayerEntity) (Object) this);
     }
 
     @Unique
@@ -70,15 +70,17 @@ public abstract class PlayerEntityMixin extends LivingEntity {
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void redemption$playerTicker(CallbackInfo ci) {
-        PlayerEntity player = (PlayerEntity)(Object)this;
-        if (player.getStackInHand(player.getActiveHand()).isIn(RNItemTags.KATANAS) && player.isUsingItem() && RNUtil.isGeneralJudge(player)) {
+        PlayerEntity player = (PlayerEntity) (Object) this;
+        if (player.isUsingItem() && player.getStackInHand(player.getActiveHand()).isIn(RNItemTags.KATANAS) && RNUtil.isGeneralJudge(player)) {
             this.getWorld().addParticle(ParticleTypes.SCULK_SOUL, true, player.getX(), player.getY(), player.getZ(), 0, 0, 0);
         }
     }
 
     @Inject(method = "disableShield", at = @At("HEAD"))
     private void redemption$disableKatanaSheath(CallbackInfo ci) {
-        if (KatanaComponent.get(getActiveItem()) != null && KatanaComponent.get(getActiveItem()).bladeType().isSheath()) {
+        ItemStack stack = this.getActiveItem();
+        KatanaComponent component = stack.get(RNDataComponents.KATANA);
+        if (component != null && component.bladeType().isSheath()) {
             RNUtil.cooldownAllSheath((PlayerEntity) (Object) this, 100);
         }
     }
@@ -93,8 +95,8 @@ public abstract class PlayerEntityMixin extends LivingEntity {
             ordinal = 3
     )
     private boolean redemption$allowSweeping(boolean bl) {
-        ItemStack itemStack = this.getMainHandStack();
-        KatanaComponent component = itemStack.get(RNDataComponents.KATANA);
+        ItemStack stack = this.getMainHandStack();
+        KatanaComponent component = stack.get(RNDataComponents.KATANA);
         if (component != null && component.bladeType() == KatanaComponent.BladeType.KATANA) {
             return true;
         }
