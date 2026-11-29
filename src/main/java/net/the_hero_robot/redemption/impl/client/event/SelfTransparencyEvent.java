@@ -18,7 +18,7 @@ public class SelfTransparencyEvent implements PlayerOpacityEvent {
             if (localPlayer != null) {
                 return player.equals(localPlayer) || localPlayer.isSpectator()
                         ? Optional.of(0.4)
-                        : Optional.empty();
+                        : Optional.of(0.0);
             }
         }
 

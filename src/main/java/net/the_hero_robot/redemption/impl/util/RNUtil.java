@@ -85,6 +85,6 @@ public class RNUtil {
 
     public static boolean isValidEntityForKill(LivingEntity living) {
         boolean isOwned = (living instanceof Ownable ownable && ownable.getOwner() != null) || living instanceof HorseEntity;
-        return living.isAlive() && !living.isRemoved() && !living.isSpectator() && !(living instanceof PlayerEntity) && !isOwned && !living.getType().isIn(TagKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of("putrid", "unkillable")));
+        return living.isAlive() && !living.isRemoved() && !living.isSpectator() && !isOwned && !living.getType().isIn(TagKey.of(RegistryKeys.ENTITY_TYPE, Identifier.of("putrid", "unkillable")));
     }
 }
