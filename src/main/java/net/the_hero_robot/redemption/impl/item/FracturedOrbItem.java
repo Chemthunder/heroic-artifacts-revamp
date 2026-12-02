@@ -22,7 +22,7 @@ public class FracturedOrbItem extends Item {
         ItemStack stack = user.getStackInHand(hand);
 
         if (!user.getItemCooldownManager().isCoolingDown(this)) {
-            List<PlayerEntity> players = world.getEntitiesByClass(PlayerEntity.class, user.getBoundingBox().expand(5), p -> true);
+            List<PlayerEntity> players = world.getEntitiesByClass(PlayerEntity.class, user.getBoundingBox().expand(5), p -> !p.equals(user));
             if (!players.isEmpty()) {
                 for (PlayerEntity player : players) {
                     FracturedComponent.KEY.get(player).setMaximum(200);
