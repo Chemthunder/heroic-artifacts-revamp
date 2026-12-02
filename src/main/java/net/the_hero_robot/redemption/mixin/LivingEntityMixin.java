@@ -10,6 +10,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileEntity;
+import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.world.World;
 import net.the_hero_robot.redemption.impl.cca.entity.CorruptedComponent;
@@ -58,7 +59,7 @@ public abstract class LivingEntityMixin extends Entity implements Attackable {
     @WrapMethod(method = "damage")
     private boolean redemption$reverseDamage(DamageSource source, float amount, Operation<Boolean> original) {
         CorruptedComponent component = CorruptedComponent.KEY.getNullable(this);
-        if (source != null && component != null && component.isCrowned() && component.getReverseTicks() > 0) {
+        if (source != null && component != null && !source.isIn(DamageTypeTags.BYPASSES_INVULNERABILITY) && component.isCrowned() && component.getReverseTicks() > 0) {
             LivingEntity attacker = null;
             if (source.getAttacker() instanceof LivingEntity living) {
                 attacker = living;
